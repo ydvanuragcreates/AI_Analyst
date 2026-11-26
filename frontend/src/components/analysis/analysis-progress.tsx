@@ -68,8 +68,8 @@ export function AnalysisProgress({
   const statuses = computeStepStatuses(steps, events, isTerminalFailure, isTerminalSuccess);
 
   return (
-    <div className="rounded-xl border bg-card p-5">
-      <p className="mb-4 text-sm font-medium">Analyzing your dataset...</p>
+    <div className="border-l-2 border-primary/50 pl-5">
+      <p className="mb-4 font-serif text-lg italic">Working on it…</p>
       <ul className="space-y-3">
         <AnimatePresence initial={false}>
           {steps.map((step, index) => (
@@ -94,7 +94,7 @@ export function AnalysisProgress({
 }
 
 function StepIcon({ status }: { status: StepStatus }) {
-  if (status === "done") return <CheckCircle2 className="size-4 shrink-0 text-emerald-500" aria-label="Completed" />;
+  if (status === "done") return <CheckCircle2 className="size-4 shrink-0 text-chart-4" aria-label="Completed" />;
   if (status === "active") return <CircleDot className="size-4 shrink-0 animate-pulse text-primary" aria-label="In progress" />;
   if (status === "failed") return <XCircle className="size-4 shrink-0 text-destructive" aria-label="Failed" />;
   return <Circle className="size-4 shrink-0 text-muted-foreground/40" aria-label="Pending" />;

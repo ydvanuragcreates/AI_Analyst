@@ -61,7 +61,7 @@ export default function DatasetDetailPage({ params }: { params: Promise<{ datase
         }
       />
 
-      <div className="px-6 pb-10 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
         <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <StatCard label="Rows" value={formatNumber(metadata.row_count)} />
           <StatCard label="Columns" value={String(metadata.column_count)} />

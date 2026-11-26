@@ -31,8 +31,8 @@ function AnalysesPageContent() {
 
   return (
     <div>
-      <PageHeader title="Analyses" description="Every question and investigation you've run." actions={<NewAnalysisDialog />} />
-      <div className="px-6 pb-10 sm:px-8">
+      <PageHeader title="Briefings" description="Every question you've asked, and what the data said." actions={<NewAnalysisDialog />} />
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
         <div className="mb-4 flex gap-1.5">
           {MODE_FILTERS.map((filter) => (
             <Button
@@ -56,7 +56,7 @@ function AnalysesPageContent() {
         )}
         {!isLoading && !isError && data && data.analyses.length > 0 && (
           <>
-            <div className="space-y-3">
+            <div className="divide-y border-y">
               {data.analyses.map((analysis) => (
                 <AnalysisListItem key={analysis.analysis_id} analysis={analysis} datasetName={datasetNameById.get(analysis.dataset_id)} />
               ))}

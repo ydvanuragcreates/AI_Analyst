@@ -21,8 +21,8 @@ function DatasetsPageContent() {
 
   return (
     <div>
-      <PageHeader title="Datasets" description="Upload, inspect, and analyze your data." actions={<UploadDatasetDialog />} />
-      <div className="px-6 pb-8 sm:px-8">
+      <PageHeader title="Datasets" description="The files your answers are calculated from." actions={<UploadDatasetDialog />} />
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
         {isLoading && (
           <div className="space-y-2">
             <Skeleton className="h-12 w-full" />

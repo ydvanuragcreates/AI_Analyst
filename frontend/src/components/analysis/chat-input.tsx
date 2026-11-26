@@ -17,7 +17,7 @@ export function ChatInput({ onSubmit, isSubmitting, placeholder = "Ask a follow-
   };
 
   return (
-    <div className="flex items-end gap-2 rounded-xl border bg-background p-2 shadow-sm">
+    <div className="flex items-end gap-2 border-b-2 border-foreground/60 pb-1 focus-within:border-primary">
       <Textarea
         value={value}
         onChange={(event) => setValue(event.target.value)}
@@ -29,7 +29,7 @@ export function ChatInput({ onSubmit, isSubmitting, placeholder = "Ask a follow-
         }}
         placeholder={placeholder}
         rows={1}
-        className="max-h-32 min-h-9 resize-none border-0 shadow-none focus-visible:ring-0"
+        className="max-h-32 min-h-9 resize-none rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
         aria-label="Follow-up question"
       />
       <Button size="icon" className="shrink-0 rounded-full" onClick={submit} disabled={isSubmitting || !value.trim()} aria-label="Send">

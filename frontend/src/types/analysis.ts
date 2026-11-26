@@ -36,6 +36,40 @@ export interface AnalysisDetailResponse {
   token_usage: Record<string, number> | null;
   created_at: string;
   completed_at: string | null;
+  /** Findings, metrics, SQL and rows behind `answer` -- Q&A mode, completed only. */
+  result?: AnalysisResult | null;
+}
+
+export interface AnalysisMetric {
+  name: string;
+  value: string;
+  description: string | null;
+}
+
+export interface AnalysisChart {
+  chart_type: "bar" | "line" | "pie" | "table" | "scatter";
+  title: string;
+  x_axis: string | null;
+  y_axis: string | null;
+  data: Record<string, unknown>[];
+}
+
+export interface AnalysisResultTable {
+  columns: string[];
+  rows: Record<string, unknown>[];
+  total_rows: number;
+}
+
+export interface AnalysisResult {
+  key_findings: string[];
+  metrics: AnalysisMetric[];
+  sql_used: string[];
+  chart: AnalysisChart | null;
+  follow_up_suggestions: string[];
+  /** False when no query ran or the answer cites nothing from the results. */
+  grounded: boolean;
+  grounding_note: string | null;
+  table: AnalysisResultTable | null;
 }
 
 export interface AnalysisHistoryResponse {

@@ -23,7 +23,7 @@ export default function ReportsPage() {
   return (
     <div>
       <PageHeader title="Reports" description="Autonomous investigations with a full analytical report." actions={<NewAnalysisDialog />} />
-      <div className="px-6 pb-10 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
         {isLoading && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Skeleton className="h-32 w-full" />

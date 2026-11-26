@@ -1,11 +1,13 @@
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-4 px-6 pt-6 pb-2 sm:px-8 sm:pt-8">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
+    <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-8 sm:pt-12">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-foreground/70 pb-5">
+        <div>
+          <h1 className="text-4xl leading-tight">{title}</h1>
+          {description && <p className="mt-2 font-serif text-lg italic text-muted-foreground">{description}</p>}
+        </div>
+        {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
       </div>
-      {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </div>
   );
 }

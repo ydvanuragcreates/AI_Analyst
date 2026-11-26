@@ -21,7 +21,7 @@ export default function SettingsPage() {
   return (
     <div>
       <PageHeader title="Settings" description="Manage your preferences." />
-      <div className="max-w-2xl space-y-6 px-6 pb-10 sm:px-8">
+      <div className="mx-auto max-w-6xl space-y-6 px-4 pb-16 sm:px-8">
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Appearance</CardTitle>

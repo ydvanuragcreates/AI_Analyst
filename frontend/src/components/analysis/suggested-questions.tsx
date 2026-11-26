@@ -33,25 +33,34 @@ export function buildSuggestedQuestions(profile: DatasetProfile): string[] {
   return suggestions.slice(0, 4);
 }
 
-export function SuggestedQuestions({ profile, onSelect }: { profile: DatasetProfile; onSelect: (question: string) => void }) {
-  const suggestions = buildSuggestedQuestions(profile);
+export function SuggestedQuestions({
+  profile,
+  questions,
+  onSelect,
+}: {
+  profile?: DatasetProfile;
+  /** The answer's own follow-ups, when the backend returned some -- preferred over the generic ones. */
+  questions?: string[];
+  onSelect: (question: string) => void;
+}) {
+  const suggestions = questions && questions.length > 0 ? questions : profile ? buildSuggestedQuestions(profile) : [];
   if (suggestions.length === 0) return null;
 
   return (
     <div>
-      <p className="mb-2 text-xs font-medium text-muted-foreground">You might want to ask:</p>
-      <div className="flex flex-wrap gap-2">
+      <ul className="space-y-1.5">
         {suggestions.map((question) => (
-          <button
-            key={question}
-            type="button"
-            onClick={() => onSelect(question)}
-            className="rounded-full border bg-background px-3 py-1.5 text-xs font-medium transition-colors hover:bg-accent"
-          >
-            {question}
-          </button>
+          <li key={question}>
+            <button
+              type="button"
+              onClick={() => onSelect(question)}
+              className="text-left font-serif text-lg italic text-primary decoration-1 underline-offset-4 hover:underline"
+            >
+              {question} →
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

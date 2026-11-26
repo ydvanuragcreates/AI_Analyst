@@ -32,9 +32,9 @@ export function DatasetSearch() {
         event.preventDefault();
         router.push(value.trim() ? `/datasets?q=${encodeURIComponent(value.trim())}` : "/datasets");
       }}
-      className="relative hidden w-full max-w-lg sm:block"
+      className="relative w-56"
     >
-      <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Search className="pointer-events-none absolute left-1 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
       <input
         ref={inputRef}
         type="search"
@@ -42,9 +42,9 @@ export function DatasetSearch() {
         onChange={(event) => setValue(event.target.value)}
         placeholder="Search datasets..."
         aria-label="Search datasets"
-        className="h-10 w-full rounded-xl border bg-card/60 pl-11 pr-12 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/50 focus:ring-2 focus:ring-primary/20 [&::-webkit-search-cancel-button]:hidden"
+        className="h-9 w-full border-b bg-transparent pl-7 pr-8 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary [&::-webkit-search-cancel-button]:hidden"
       />
-      <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-md border bg-muted/60 px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+      <kbd className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 rounded border px-1.5 font-mono text-[11px] text-muted-foreground">
         /
       </kbd>
     </form>

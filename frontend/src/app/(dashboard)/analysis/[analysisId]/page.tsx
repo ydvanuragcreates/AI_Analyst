@@ -4,7 +4,6 @@ import { use } from "react";
 import Link from "next/link";
 import { ChevronLeft, Wifi, WifiOff } from "lucide-react";
 
-import { AnalysisContextPanel } from "@/components/analysis/analysis-context-panel";
 import { ChartsTab } from "@/components/analysis/charts-tab";
 import { ChatWindow } from "@/components/analysis/chat-window";
 import { DataQualityTab } from "@/components/analysis/data-quality-tab";
@@ -48,15 +47,10 @@ export default function AnalysisWorkspacePage({ params }: { params: Promise<{ an
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between gap-3 border-b px-4 py-3 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3">
-          <Link href="/analyses" className="text-muted-foreground hover:text-foreground" aria-label="Back to analyses">
-            <ChevronLeft className="size-4" />
-          </Link>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-medium">Dataset: {dataset.data?.metadata.filename ?? "…"}</p>
-          </div>
-        </div>
+      <div className="flex items-center justify-between gap-3 border-b px-4 py-2 sm:px-8">
+        <Link href="/analyses" className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <ChevronLeft className="size-4" /> All briefings
+        </Link>
         <div className="flex shrink-0 items-center gap-2">
           {streamEnabled && (
             <span title={stream.connectionStatus === "open" ? "Connected" : "Connecting"} className="text-muted-foreground">
@@ -70,20 +64,18 @@ export default function AnalysisWorkspacePage({ params }: { params: Promise<{ an
       <div className="flex flex-1 overflow-hidden">
         <div className="flex flex-1 flex-col overflow-hidden">
           <Tabs defaultValue="chat" className="flex flex-1 flex-col overflow-hidden gap-0">
-            <TabsList className="mx-4 mt-3 w-fit sm:mx-6">
-              <TabsTrigger value="chat">Chat</TabsTrigger>
-              {showDeepTabs && (
-                <>
-                  <TabsTrigger value="insights">Insights</TabsTrigger>
-                  <TabsTrigger value="charts">Charts</TabsTrigger>
-                  <TabsTrigger value="quality">Data Quality</TabsTrigger>
-                  <TabsTrigger value="report">Report</TabsTrigger>
-                </>
-              )}
-            </TabsList>
+            {showDeepTabs && (
+              <TabsList className="mx-auto mt-3 w-fit">
+                <TabsTrigger value="chat">Answer</TabsTrigger>
+                <TabsTrigger value="insights">Insights</TabsTrigger>
+                <TabsTrigger value="charts">Charts</TabsTrigger>
+                <TabsTrigger value="quality">Data Quality</TabsTrigger>
+                <TabsTrigger value="report">Report</TabsTrigger>
+              </TabsList>
+            )}
 
             <TabsContent value="chat" className="flex-1 overflow-hidden">
-              <ChatWindow analysis={analysis} events={stream.events} datasetProfile={profile.data} />
+              <ChatWindow analysis={analysis} events={stream.events} datasetProfile={profile.data} datasetName={dataset.data?.metadata.filename} />
             </TabsContent>
 
             {showDeepTabs && (
@@ -105,7 +97,6 @@ export default function AnalysisWorkspacePage({ params }: { params: Promise<{ an
           </Tabs>
         </div>
 
-        <AnalysisContextPanel analysis={analysis} datasetName={dataset.data?.metadata.filename} profile={profile.data} />
       </div>
     </div>
   );

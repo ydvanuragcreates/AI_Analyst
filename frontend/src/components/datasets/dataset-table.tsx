@@ -13,7 +13,7 @@ import type { DatasetV1Response } from "@/types/dataset";
 
 export function DatasetTable({ datasets }: { datasets: DatasetV1Response[] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border">
+    <div className="overflow-x-auto border-y">
       <Table>
         <TableHeader>
           <TableRow>
@@ -31,7 +31,7 @@ export function DatasetTable({ datasets }: { datasets: DatasetV1Response[] }) {
           {datasets.map((dataset) => (
             <TableRow key={dataset.dataset_id}>
               <TableCell className="font-medium">
-                <Link href={`/datasets/${dataset.dataset_id}`} className="hover:underline">
+                <Link href={`/datasets/${dataset.dataset_id}`} className="font-serif text-base hover:text-primary">
                   {dataset.metadata.filename}
                 </Link>
                 <div className="text-xs text-muted-foreground">{formatFileSize(dataset.metadata.file_size)}</div>
