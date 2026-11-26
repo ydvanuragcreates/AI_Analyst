@@ -50,6 +50,7 @@ from langchain_core.runnables import Runnable
 from langgraph.prebuilt import ToolNode
 from pydantic import BaseModel
 
+from app.agent.answer_checks import capped_confidence, check_grounding
 from app.agent.prompts import (
     ANALYSIS_PLANNING_PROMPT,
     ANALYST_SYSTEM_PROMPT,
@@ -819,7 +820,15 @@ def build_generate_final_response_node(structured_model: Runnable) -> Callable[[
 
         # Deterministic overrides -- see docstring above.
         response = response.model_copy(
-            update={"sql_used": [query.sql for query in queries], "chart": state.get("chart")}
+            update={
+                "sql_used": [query.sql for query in queries],
+                "chart": state.get("chart"),
+                # Never trust the model's self-reported confidence on its own --
+                # see agent/answer_checks.py.
+                "confidence": capped_confidence(
+                    response.confidence, check_grounding(response.answer, response.metrics, queries)
+                ),
+            }
         )
 
         new_context = ConversationContext(
@@ -1049,7 +1058,15 @@ def build_multi_agent_final_response_node(structured_model: Runnable) -> Callabl
             raise
 
         response = response.model_copy(
-            update={"sql_used": [query.sql for query in queries], "chart": state.get("chart")}
+            update={
+                "sql_used": [query.sql for query in queries],
+                "chart": state.get("chart"),
+                # Never trust the model's self-reported confidence on its own --
+                # see agent/answer_checks.py.
+                "confidence": capped_confidence(
+                    response.confidence, check_grounding(response.answer, response.metrics, queries)
+                ),
+            }
         )
 
         new_context = ConversationContext(

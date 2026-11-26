@@ -49,6 +49,44 @@ class AnalysisStatusV1Response(BaseModel):
     error: str | None = None
 
 
+class AnalysisMetricV1(BaseModel):
+    name: str
+    value: str
+    description: str | None = None
+
+
+class AnalysisChartV1(BaseModel):
+    chart_type: Literal["bar", "line", "pie", "table", "scatter"]
+    title: str
+    x_axis: str | None = None
+    y_axis: str | None = None
+    data: list[dict] = Field(default_factory=list)
+
+
+class AnalysisResultTableV1(BaseModel):
+    columns: list[str]
+    rows: list[dict]
+    total_rows: int
+
+
+class AnalysisResultV1(BaseModel):
+    """The full Q&A result behind `answer` -- every number here comes from
+    an executed query, never from the model's own text (see
+    agent/answer_checks.py for how `grounded` is decided)."""
+
+    key_findings: list[str] = Field(default_factory=list)
+    metrics: list[AnalysisMetricV1] = Field(default_factory=list)
+    sql_used: list[str] = Field(default_factory=list)
+    chart: AnalysisChartV1 | None = None
+    follow_up_suggestions: list[str] = Field(default_factory=list)
+    grounded: bool = Field(
+        default=True,
+        description="False when no query ran or the answer cites no figure -- the UI marks it as unverified",
+    )
+    grounding_note: str | None = Field(default=None, description="Why the answer is not grounded, when it isn't")
+    table: AnalysisResultTableV1 | None = Field(default=None, description="The rows behind the answer (first 100)")
+
+
 class AnalysisDetailResponse(BaseModel):
     """Full detail for GET /api/v1/analysis/{id} -- deliberately excludes
     internal agent state (plan, executed SQL, review, retries): only what
@@ -71,6 +109,9 @@ class AnalysisDetailResponse(BaseModel):
     token_usage: dict[str, int] | None
     created_at: datetime
     completed_at: datetime | None
+    result: AnalysisResultV1 | None = Field(
+        default=None, description="Findings, metrics, SQL and chart behind `answer` (Q&A mode, completed only)"
+    )
 
 
 class AnalysisHistoryResponse(BaseModel):

@@ -97,6 +97,7 @@ def _to_detail(analysis: Analysis) -> AnalysisDetailResponse:
         token_usage=analysis.token_usage,
         created_at=analysis.created_at,
         completed_at=analysis.completed_at,
+        result=analysis.result,
     )
 
 

@@ -33,6 +33,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.agent.answer_checks import check_grounding, result_table
 from app.agent.deep_analysis.graph import build_deep_analysis_graph
 from app.agent.graph import build_multi_agent_graph, checkpointer_context
 from app.core.config import Settings, get_settings
@@ -175,6 +176,21 @@ def _handle_retryable_error(task, analysis_id: str, exc: Exception, request_id: 
         )
         return
     raise task.retry(exc=exc, countdown=min(2**task.request.retries, 30))
+
+
+def _build_result(final_response, queries) -> dict:
+    """What the answer view renders: the model's findings plus facts it
+    cannot fake -- the executed SQL, the real result rows, and whether the
+    answer is actually backed by them (agent/answer_checks.py)."""
+
+    check = check_grounding(final_response.answer, final_response.metrics, queries)
+    result = final_response.model_dump(
+        mode="json", include={"key_findings", "metrics", "sql_used", "chart", "follow_up_suggestions"}
+    )
+    result["grounded"] = check.grounded
+    result["grounding_note"] = check.reason
+    result["table"] = result_table(queries)
+    return result
 
 
 async def _mark_failed(analysis_id: str, error: str) -> None:
@@ -474,6 +490,7 @@ async def _stream_graph_run(session: AsyncSession, analysis: Analysis, settings:
         analysis.status = AnalysisStatus.COMPLETED
         analysis.answer = final_response.answer if final_response else None
         analysis.confidence = final_response.confidence if final_response else None
+        analysis.result = _build_result(final_response, state.values.get("executed_queries", [])) if final_response else None
         analysis.token_usage = tracker.usage
         analysis.completed_at = _utcnow()
         analysis.job.status = JobStatus.COMPLETED

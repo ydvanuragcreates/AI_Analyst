@@ -81,6 +81,11 @@ class Analysis(Base, TimestampMixin):
 
     answer: Mapped[str | None] = mapped_column(Text, nullable=True)
     confidence: Mapped[float | None] = mapped_column(nullable=True)
+    result: Mapped[dict[str, Any] | None] = mapped_column(
+        JSON, nullable=True,
+        doc="The full Q&A result (findings, metrics, executed SQL, chart, follow-ups) -- `answer`/`confidence` "
+        "above are kept as plain columns for listing/filtering; this is what the answer view renders.",
+    )
     token_usage: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
 
     idempotency_key: Mapped[str | None] = mapped_column(String(255), index=True, nullable=True)
